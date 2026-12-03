@@ -1,7 +1,6 @@
 /* eslint-disable no-console */
 const fs = require("fs");
 const path = require("path");
-const axios = require("axios");
 const cheerio = require("cheerio");
 const turndown = require("turndown");
 const cc = require("console-control-strings");
@@ -24,11 +23,6 @@ let turndownService = new turndown({
 
 let definitions = [];
 
-let request = axios.create({
-  baseURL: "https://docs.scriptable.app/",
-  timeout: 15000,
-});
-
 console.log("Loading main webpage...");
 
 if (!String.prototype.count) {
@@ -45,14 +39,24 @@ if (!String.prototype.count) {
   });
 }
 
-request
-  .get("/")
+const abortController = new AbortController();
+const abortTimer = setTimeout(() => {
+  abortController.abort("timeout");
+}, 15000);
+
+fetch("https://docs.scriptable.app/", {
+  signal: abortController.signal,
+})
   .catch((err) => {
     console.error("There was an error while loading the main page:\n", err);
     process.exit(1);
   })
   .then((response) => {
-    let $ = cheerio.load(response.data);
+    clearTimeout(abortTimer);
+    return response.text();
+  })
+  .then((response) => {
+    let $ = cheerio.load(response);
     let links = $(
       "div.md-sidebar--primary[data-md-component='navigation'] ul.md-nav__list a.md-nav__link:not(.md-nav__link--active)",
     )

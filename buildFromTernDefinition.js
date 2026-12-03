@@ -10,7 +10,6 @@ const functionParameters = {
 
 const fs = require("fs");
 const path = require("path");
-const axios = require("axios");
 const turndown = require("turndown");
 const cc = require("console-control-strings");
 const typoCorrections = require("./typoCorrection.json");
@@ -35,11 +34,6 @@ let turndownService = new turndown({
 
 let definitions = [];
 
-let request = axios.create({
-  baseURL: "https://scriptable.app/",
-  timeout: 15000,
-});
-
 console.log("Loading JSON file...");
 
 if (!String.prototype.count) {
@@ -56,8 +50,14 @@ if (!String.prototype.count) {
   });
 }
 
-request
-  .get("/scriptable.json")
+const abortController = new AbortController();
+const abortTimer = setTimeout(() => {
+  abortController.abort("timeout");
+}, 15000);
+
+fetch("https://scriptable.app/scriptable.json", {
+  signal: abortController.signal,
+})
   .catch((err) => {
     console.error(
       "There was an error while loading the Tern definition file:\n",
@@ -66,8 +66,16 @@ request
     process.exit(1);
   })
   .then((response) => {
+    clearTimeout(abortTimer);
+    console.log("Saving scriptable.json");
+    return response.json();
+  })
+  .then((response) => {
+    fs.writeFileSync(
+      "scriptable.json",
+      JSON.stringify(response, null, 2) + "\n",
+    );
     console.log("Building definition file...");
-    response = response.data;
 
     let symbols = Object.entries(response).filter((k) => !k[0].startsWith("!"));
 
@@ -237,12 +245,10 @@ request
       }
 
       props.splice(0, props.length);
-      props.push(
-        ...Object.values(symbol.properties),
-      );
+      props.push(...Object.values(symbol.properties));
       if (symbol.definition.length) {
         props.push(symbol);
-      } 
+      }
       props.push(...Object.values(symbol.functions));
 
       str += `declare ${symbol.type}`;

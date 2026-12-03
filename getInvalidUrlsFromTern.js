@@ -1,12 +1,6 @@
 /* eslint-disable no-console */
 
-const axios = require("axios");
 const cheerio = require("cheerio");
-
-let request = axios.create({
-  baseURL: "https://docs.scriptable.app/",
-  timeout: 15000,
-});
 
 console.log("Loading JSON file...");
 
@@ -48,8 +42,14 @@ function getUrl(o) {
   return res;
 }
 
-request
-  .get("/scriptable.json")
+const abortController = new AbortController();
+const abortTimer = setTimeout(() => {
+  abortController.abort("timeout");
+}, 15000);
+
+fetch("https://scriptable.app/scriptable.json", {
+  signal: abortController.signal,
+})
   .catch((err) => {
     console.error(
       "There was an error while loading the Tern definition file:\n",
@@ -58,8 +58,10 @@ request
     process.exit(1);
   })
   .then((response) => {
-    response = response.data;
-
+    clearTimeout(abortTimer);
+    return response.json();
+  })
+  .then((response) => {
     let urls = getUrl(response)
       .flat(10)
       .filter((v) => v);
@@ -71,11 +73,13 @@ request
       Object.entries(urls).map(([url, anchors]) => {
         // console.log("requesting: " + url);
         if (!url.startsWith("http")) return [url, anchors];
-        return request.get(url).then((res) => {
-          let $ = cheerio.load(res.data);
+        return fetch(url)
+          .then((res) => res.text())
+          .then((res) => {
+            let $ = cheerio.load(res);
 
-          return [url, anchors.filter((a) => $("#" + a).length !== 1)];
-        });
+            return [url, anchors.filter((a) => $("#" + a).length !== 1)];
+          });
       }),
     ).then((urls) => {
       for (const url of urls) {
