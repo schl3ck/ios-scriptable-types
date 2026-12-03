@@ -36,7 +36,7 @@ let turndownService = new turndown({
 let definitions = [];
 
 let request = axios.create({
-  baseURL: "https://docs.scriptable.app/",
+  baseURL: "https://scriptable.app/",
   timeout: 15000,
 });
 

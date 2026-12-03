@@ -1,3 +1,11 @@
+// Type definitions for non-npm package scriptable-ios 1.8
+// Project: https://scriptable.app/
+// Definitions by: schl3ck <https://github.com/schl3ck>
+//                 FuJuntao <https://github.com/FuJuntao>
+//                 FifiTheBulldog <https://github.com/FifiTheBulldog>
+// Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
+// Minimum TypeScript Version: 4.7
+
 /**
  * _Presents an alert._
  * @see https://docs.scriptable.app/alert/#-new-alert
@@ -806,8 +814,14 @@ declare var config: {
     runsInNotification: boolean;
 
     /**
-     * Whether the script was run from the home screen. You can add a script to the home screen from the script settings.
+     * Whether the script was run from a legacy Home Screen icon.
+     *
+     * Existing Home Screen icons continue to set this property. Running a script through Shortcuts does not set it, even when the shortcut is launched from the Home Screen.
+     *
+     * Deprecated in version 1.8.2. Use Shortcuts to run scripts from the Home Screen. To distinguish how a shortcut runs your script, pass an input and read it using
+     * `args.shortcutParameter`.
      * @see https://docs.scriptable.app/config/#runsfromhomescreen
+     * @deprecated since version 1.8.2
      */
     runsFromHomeScreen: boolean;
 
@@ -1047,15 +1061,6 @@ declare class Contact {
     socialProfiles: Contact.SocialProfiles[];
 
     /**
-     * _Note for the contact._
-     *
-     * For security reasons, a contact's notes cannot be accessed in Siri, the Shortcuts app and in a notification.
-     * @see https://docs.scriptable.app/contact/#note
-     * @deprecated Deprecated since 1.7.5
-     */
-    note: string;
-
-    /**
      * _URL addresses._
      *
      * When updating this property, you must set the entire array of URL addresses that you would like to store on the contact. The "identifier" key is optional.
@@ -1176,15 +1181,6 @@ declare class Contact {
      * @see https://docs.scriptable.app/contact/#isimageavailable
      */
     isImageAvailable: boolean;
-
-    /**
-     * _Whether or not note is available._
-     *
-     * The `note` property may not be available if the container does not support it. In that case any value set on the property will be ignored.
-     * @see https://docs.scriptable.app/contact/#isnoteavailable
-     * @deprecated Deprecated since 1.7.5
-     */
-    isNoteAvailable: boolean;
 
     /**
      * _Whether or not URL addresses are available._
@@ -6512,7 +6508,7 @@ declare class WidgetImage {
      * _URL to open._
      *
      * The URL will be opened when the image is tapped. This is only supported in medium and large widgets. Small widgets can only have a single tap target, which is specified by the `url`
-     * on the widget.
+     * in the widget configurator.
      * @see https://docs.scriptable.app/widgetimage/#url
      */
     url: string;

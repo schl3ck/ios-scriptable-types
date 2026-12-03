@@ -1,4 +1,4 @@
-// Type definitions for non-npm package scriptable-ios 1.7
+// Type definitions for non-npm package scriptable-ios 1.8
 // Project: https://scriptable.app/
 // Definitions by: schl3ck <https://github.com/schl3ck>
 //                 FuJuntao <https://github.com/FuJuntao>
