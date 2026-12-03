@@ -272,8 +272,14 @@
     "!type": "fn(hex: string, alpha: number) -> +Color",
     "!scriptable.description": "Constructs a new color with a hex value and optionally an alpha value. The hex value may specify the alpha value but this will be ignored if the alpha value parameter is provided. Examples of valid hex values: #ff0000, #00ff0080 \n#00f and #ff. The hashtag is optional.",
     "!scriptable.parameters": [
-      { "!scriptable.name": "hex", "!scriptable.description": "Hex value." },
-      { "!scriptable.name": "alpha", "!scriptable.description": "Alpha value." }
+      {
+        "!scriptable.name": "hex",
+        "!scriptable.description": "Hex value."
+      },
+      {
+        "!scriptable.name": "alpha",
+        "!scriptable.description": "Alpha value."
+      }
     ],
     "dynamic": {
       "!type": "fn(lightColor: Color, darkColor: Color) -> +Color",
@@ -553,6 +559,17 @@
         {
           "!scriptable.name": "image",
           "!scriptable.description": "PNG image to convert to data."
+        }
+      ]
+    },
+    "fromBytes": {
+      "!type": "fn(bytes: [number]) -> +Data",
+      "!url": "https://docs.scriptable.app/data/#frombytes",
+      "!doc": "Creates data from an array of bytes.",
+      "!scriptable.parameters": [
+        {
+          "!scriptable.name": "bytes",
+          "!scriptable.description": "Array of bytes to convert to data."
         }
       ]
     }
@@ -1612,8 +1629,14 @@
     "!url": "https://docs.scriptable.app/point/#-new-point",
     "!type": "fn(x: number, y: number) -> +Point",
     "!scriptable.parameters": [
-      { "!scriptable.name": "x", "!scriptable.description": "X value." },
-      { "!scriptable.name": "y", "!scriptable.description": "Y value." }
+      {
+        "!scriptable.name": "x",
+        "!scriptable.description": "X value."
+      },
+      {
+        "!scriptable.name": "y",
+        "!scriptable.description": "Y value."
+      }
     ]
   },
   "QuickLook": {
@@ -1642,8 +1665,14 @@
     "!type": "fn(x: number, y: number, width: number, height: number) -> +Rect",
     "!scriptable.description": "Constructs a new rectangle placed in a two-dimensional coordinate system.",
     "!scriptable.parameters": [
-      { "!scriptable.name": "x", "!scriptable.description": "X coordinate." },
-      { "!scriptable.name": "y", "!scriptable.description": "Y coordinate." },
+      {
+        "!scriptable.name": "x",
+        "!scriptable.description": "X coordinate."
+      },
+      {
+        "!scriptable.name": "y",
+        "!scriptable.description": "Y coordinate."
+      },
       {
         "!scriptable.name": "width",
         "!scriptable.description": "Width of rectangle."
@@ -3231,8 +3260,8 @@
       "runsFromHomeScreen": {
         "!type": "bool",
         "!url": "https://docs.scriptable.app/config/#runsfromhomescreen",
-        "!doc": "Whether the script was run from the home screen. You can add a script to the home screen from the script settings.",
-        "!scriptable.description": "Whether the script was run from the home screen. You can add a script to the home screen from the script settings."
+        "!doc": "Whether the script was run from a legacy Home Screen icon.\n\nExisting Home Screen icons continue to set this property. Running a script through Shortcuts does not set it, even when the shortcut is launched from the Home Screen.\n\nDeprecated in version 1.8.2. Use Shortcuts to run scripts from the Home Screen. To distinguish how a shortcut runs your script, pass an input and read it using <code>args.shortcutParameter</code>.",
+        "!scriptable.description": "Whether the script was run from a legacy Home Screen icon.\n\nExisting Home Screen icons continue to set this property. Running a script through Shortcuts does not set it, even when the shortcut is launched from the Home Screen.\n\nDeprecated in version 1.8.2. Use Shortcuts to run scripts from the Home Screen. To distinguish how a shortcut runs your script, pass an input and read it using <code>args.shortcutParameter</code>."
       },
       "widgetFamily": {
         "!type": "string",
@@ -3306,12 +3335,6 @@
         "!url": "https://docs.scriptable.app/contact/#socialprofiles",
         "!doc": "Social profiles.",
         "!scriptable.description": "An array of objects on the following form:\n\n<code>{\n  \"identifier\": \"UUID-ABC-123\",\n  \"label\": \"Twitter\",\n  \"localizedLabel\": \"Twitter\",\n  \"service\": \"Twitter\",\n  \"url\": \"https://twitter.com/scriptableapp\",\n  \"userIdentifier\": null,\n  \"username\": \"scriptableapp\"\n}</code>\n\nThe identifier uniquely identifies the social profile on this device. The label is a description of the social profile, the service is the social profile's service name, the URL contains a link to the social profile, the userIdentifier is the identifier of the social profile and the username is the name for the social profile.\n\nWhen updating this property, you must set the entire array of social profiles that you would like to store on the contact. The \"identifier\" key is optional."
-      },
-      "note": {
-        "!type": "string",
-        "!url": "https://docs.scriptable.app/contact/#note",
-        "!doc": "Note for the contact.",
-        "!scriptable.description": "For security reasons, a contact's notes cannot be accessed in Siri, the Shortcuts app and in a notification."
       },
       "urlAddresses": {
         "!type": "[{string: string}]",
@@ -3405,12 +3428,6 @@
         "!url": "https://docs.scriptable.app/contact/#isimageavailable",
         "!doc": "Whether or not image is available.",
         "!scriptable.description": "The <code>image</code> property may not be available if the container does not support it. In that case any value set on the property will be ignored."
-      },
-      "isNoteAvailable": {
-        "!type": "bool",
-        "!url": "https://docs.scriptable.app/contact/#isnoteavailable",
-        "!doc": "Whether or not note is available.",
-        "!scriptable.description": "The <code>note</code> property may not be available if the container does not support it. In that case any value set on the property will be ignored."
       },
       "isURLAddressesAvailable": {
         "!type": "bool",
